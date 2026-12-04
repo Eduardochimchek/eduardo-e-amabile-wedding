@@ -28,6 +28,7 @@ export function PaymentModal({
     "idle" | "loading" | "error"
   >("idle");
   const [checkoutError, setCheckoutError] = useState("");
+  const [showPix, setShowPix] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [displayGift, setDisplayGift] = useState<GiftItem | null>(gift);
@@ -47,6 +48,9 @@ export function PaymentModal({
     Boolean(payment.infinitePay?.enabled) &&
     typeof displayGift?.amount === "number" &&
     !displayGift?.fromPrice;
+  // With the hosted checkout available, the direct PIX key is a fallback:
+  // shown on request or automatically when opening the checkout fails.
+  const pixVisible = !canCheckout || showPix || checkoutState === "error";
 
   useEffect(() => {
     let openFrame = 0;
@@ -157,6 +161,7 @@ export function PaymentModal({
     setCopied(false);
     setCheckoutState("idle");
     setCheckoutError("");
+    setShowPix(false);
     onClose();
   }
 
@@ -224,56 +229,69 @@ export function PaymentModal({
                 {checkoutError}
               </p>
             ) : null}
+            {hasPixKey && !pixVisible ? (
+              <button
+                type="button"
+                onClick={() => setShowPix(true)}
+                className="mx-auto block pt-2 text-sm text-muted underline underline-offset-4 transition-colors hover:text-deep"
+              >
+                Prefere fazer um PIX direto?
+              </button>
+            ) : null}
           </div>
         ) : null}
 
-        <div className="mt-6 border-t border-line pt-6">
-          {hasPixKey ? (
-            <div className="space-y-4">
-              <p className="text-sm text-muted">
-                {canCheckout ? "Ou, se preferir, PIX direto" : "Pagamento via PIX"}
-                {payment.pix.beneficiaryName
-                  ? ` (${payment.pix.beneficiaryName})`
-                  : ""}
-              </p>
-
-              {qrCodeSrc ? (
-                <div className="mx-auto flex w-full max-w-[220px] items-center justify-center rounded-sm border border-line bg-white p-3">
-                  <div className="relative aspect-square w-full">
-                    <Image
-                      src={qrCodeSrc}
-                      alt="QR Code PIX para presentear"
-                      fill
-                      className="object-contain"
-                      sizes="220px"
-                    />
-                  </div>
-                </div>
-              ) : null}
-
-              <div className="rounded-sm border border-line bg-white px-4 py-3">
-                <p className="break-all text-sm text-deep">{pixKey}</p>
-              </div>
-              <button
-                type="button"
-                className={canCheckout ? "btn-ghost w-full" : "btn-primary w-full"}
-                onClick={handleCopy}
-                aria-live="polite"
-              >
-                {copied ? "Chave copiada" : "Copiar chave PIX"}
-              </button>
-              {payment.pix.instructions ? (
-                <p className="text-sm leading-relaxed text-muted">
-                  {payment.pix.instructions}
+        {pixVisible && (hasPixKey || !canCheckout) ? (
+          <div className="mt-6 border-t border-line pt-6">
+            {hasPixKey ? (
+              <div className="space-y-4">
+                <p className="text-sm text-muted">
+                  {canCheckout ? "PIX direto" : "Pagamento via PIX"}
+                  {payment.pix.beneficiaryName
+                    ? ` (${payment.pix.beneficiaryName})`
+                    : ""}
                 </p>
-              ) : null}
-            </div>
-          ) : (
-            <p className="text-sm leading-relaxed text-muted">
-              As informações de pagamento serão disponibilizadas em breve.
-            </p>
-          )}
-        </div>
+
+                {qrCodeSrc ? (
+                  <div className="mx-auto flex w-full max-w-[220px] items-center justify-center rounded-sm border border-line bg-white p-3">
+                    <div className="relative aspect-square w-full">
+                      <Image
+                        src={qrCodeSrc}
+                        alt="QR Code PIX para presentear"
+                        fill
+                        className="object-contain"
+                        sizes="220px"
+                      />
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="rounded-sm border border-line bg-white px-4 py-3">
+                  <p className="break-all text-sm text-deep">{pixKey}</p>
+                </div>
+                <button
+                  type="button"
+                  className={
+                    canCheckout ? "btn-ghost w-full" : "btn-primary w-full"
+                  }
+                  onClick={handleCopy}
+                  aria-live="polite"
+                >
+                  {copied ? "Chave copiada" : "Copiar chave PIX"}
+                </button>
+                {payment.pix.instructions ? (
+                  <p className="text-sm leading-relaxed text-muted">
+                    {payment.pix.instructions}
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <p className="text-sm leading-relaxed text-muted">
+                As informações de pagamento serão disponibilizadas em breve.
+              </p>
+            )}
+          </div>
+        ) : null}
       </div>
     </div>
   );
