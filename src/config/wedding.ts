@@ -102,6 +102,10 @@ export const weddingConfig: WeddingConfig = {
 
   payment: {
     enabled: true,
+    infinitePay: {
+      enabled: true,
+      handle: "eduardo-chimchek-h1f",
+    },
     pix: {
       key: "489999315541",
       keyType: "phone",

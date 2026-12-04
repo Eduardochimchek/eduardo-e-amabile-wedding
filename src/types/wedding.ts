@@ -103,8 +103,17 @@ export type PixConfig = {
   instructions?: string;
 };
 
+export type InfinitePayConfig = {
+  /** InfiniteTag without the "$" - public identifier, not a secret */
+  handle: string;
+  /** When false, only the direct PIX key is shown */
+  enabled: boolean;
+};
+
 export type PaymentConfig = {
   pix: PixConfig;
+  /** Hosted checkout (PIX or card) - links are created by /api/checkout */
+  infinitePay?: InfinitePayConfig;
   /** When false, payment UI shows a “coming soon” state */
   enabled: boolean;
 };

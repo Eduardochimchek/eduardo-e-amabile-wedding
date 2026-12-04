@@ -24,6 +24,10 @@ export function PaymentModal({
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
+  const [checkoutState, setCheckoutState] = useState<
+    "idle" | "loading" | "error"
+  >("idle");
+  const [checkoutError, setCheckoutError] = useState("");
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [displayGift, setDisplayGift] = useState<GiftItem | null>(gift);
@@ -37,7 +41,12 @@ export function PaymentModal({
   const current = displayGift;
   const pixKey = payment.pix.key?.trim();
   const qrCodeSrc = payment.pix.qrCodeSrc?.trim();
-  const hasPaymentInfo = payment.enabled && Boolean(pixKey);
+  const hasPixKey = payment.enabled && Boolean(pixKey);
+  const canCheckout =
+    payment.enabled &&
+    Boolean(payment.infinitePay?.enabled) &&
+    typeof displayGift?.amount === "number" &&
+    !displayGift?.fromPrice;
 
   useEffect(() => {
     let openFrame = 0;
@@ -109,8 +118,45 @@ export function PaymentModal({
     setCopied(ok);
   }
 
+  async function handleCheckout() {
+    if (!current || checkoutState === "loading") return;
+    setCheckoutState("loading");
+    setCheckoutError("");
+
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ giftId: current.id }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        url?: string;
+        message?: string;
+      } | null;
+
+      if (response.ok && data?.url) {
+        window.location.assign(data.url);
+        return;
+      }
+
+      setCheckoutError(
+        data?.message ??
+          "Não foi possível abrir o pagamento agora. Tente novamente.",
+      );
+      setCheckoutState("error");
+    } catch {
+      setCheckoutError(
+        "Não foi possível abrir o pagamento agora. Verifique sua conexão.",
+      );
+      setCheckoutState("error");
+    }
+  }
+
   function handleClose() {
     setCopied(false);
+    setCheckoutState("idle");
+    setCheckoutError("");
     onClose();
   }
 
@@ -131,7 +177,7 @@ export function PaymentModal({
 
       <div
         ref={panelRef}
-        className="modal-panel relative z-10 w-full max-w-md rounded-lg bg-warm p-6 shadow-lift sm:p-8"
+        className="modal-panel relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-lg bg-warm p-6 shadow-lift sm:p-8"
       >
         <button
           ref={closeRef}
@@ -158,11 +204,34 @@ export function PaymentModal({
           </p>
         )}
 
+        {canCheckout ? (
+          <div className="mt-6 space-y-3 border-t border-line pt-6">
+            <button
+              type="button"
+              className="btn-primary w-full disabled:cursor-wait disabled:opacity-70"
+              onClick={handleCheckout}
+              disabled={checkoutState === "loading"}
+            >
+              {checkoutState === "loading"
+                ? "Abrindo pagamento..."
+                : "Pagar com PIX ou cartão"}
+            </button>
+            <p className="text-center text-xs leading-relaxed text-muted">
+              Pagamento seguro pela InfinitePay. No cartão, dá para parcelar.
+            </p>
+            {checkoutState === "error" ? (
+              <p role="alert" className="text-center text-sm text-royal">
+                {checkoutError}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+
         <div className="mt-6 border-t border-line pt-6">
-          {hasPaymentInfo ? (
+          {hasPixKey ? (
             <div className="space-y-4">
               <p className="text-sm text-muted">
-                Pagamento via PIX
+                {canCheckout ? "Ou, se preferir, PIX direto" : "Pagamento via PIX"}
                 {payment.pix.beneficiaryName
                   ? ` (${payment.pix.beneficiaryName})`
                   : ""}
@@ -187,7 +256,7 @@ export function PaymentModal({
               </div>
               <button
                 type="button"
-                className="btn-primary w-full"
+                className={canCheckout ? "btn-ghost w-full" : "btn-primary w-full"}
                 onClick={handleCopy}
                 aria-live="polite"
               >
