@@ -9,27 +9,27 @@ export const storyChapters: StoryChapter[] = [
     id: "infancia",
     title: "Cia dos Anjos",
     paragraphs: [
-      "Amábile e Eduardo se conheciam ainda crianças, na Cia dos Anjos. Naquela época, eram apenas duas crianças dividindo os mesmos dias, sem imaginar que, muitos anos depois, suas histórias voltariam a se encontrar.",
+      "Amábile e Eduardo se conheceram ainda crianças, na Cia dos Anjos. Naquela época, eram apenas duas crianças dividindo os mesmos dias, sem imaginar que, muitos anos depois, suas histórias voltariam a se encontrar.",
     ],
   },
   {
     id: "caminhos",
     title: "Caminhos que se afastam",
     paragraphs: [
-      "O tempo passou e cada um seguiu seu próprio caminho. A infância ficou para trás, os anos passaram e a vida tratou de colocá-los em lugares diferentes. Até que, um dia, o acaso resolveu mudar tudo.",
+      "O tempo passou e cada um seguiu seu próprio caminho. A infância ficou para trás, os anos avançaram e a vida tratou de colocá-los em lugares diferentes. Até que, um dia, o acaso resolveu mudar tudo.",
     ],
   },
   {
     id: "reencontro",
     title: "O reencontro",
     paragraphs: [
-      "Amábile viu Eduardo no ônibus. Talvez ele nem imaginasse, mas aquele encontro despertou uma lembrança. Ela puxou assunto, enviou uma foto dos dois na infância e perguntou: “é você?”.",
+      "Amábile viu Eduardo no ônibus. Talvez ele nem imaginasse, mas aquele encontro despertou uma lembrança. Ela puxou assunto, enviou uma foto dos dois na infância e perguntou: “É você?”.",
       "Era. E, a partir dali, uma conversa que parecia simples acabou dando início a uma nova história.",
     ],
   },
   {
     id: "primeiro-encontro",
-    title: "4 de janeiro de 2020",
+    title: "04 de janeiro de 2020",
     paragraphs: [
       "Eles combinaram de sair. Foi o primeiro encontro, o começo.",
     ],
@@ -143,7 +143,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     id: "reencontro",
     label: "Reencontro",
-    description: "Amábile viu Eduardo no ônibus e perguntou: “é você?”.",
+    description: "Amábile viu Eduardo no ônibus e perguntou: “É você?”.",
     imageSrc: "/images/timeline/reencontro.jpg",
     imageAlt: "Conversa do reencontro",
   },
