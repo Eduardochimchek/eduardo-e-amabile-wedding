@@ -389,7 +389,7 @@ export function RSVP() {
                       <p className="text-center text-sm text-warm/75">
                         Quem estará presente? Marque ou desmarque abaixo.
                         {attendingCount === 0
-                          ? " Ninguém marcado: registraremos que o convite não poderá comparecer."
+                          ? " Ninguém marcado: registraremos que ninguém deste convite poderá comparecer."
                           : null}
                       </p>
                     ) : (

@@ -23,6 +23,7 @@ export function PaymentModal({
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const pixRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const [checkoutState, setCheckoutState] = useState<
     "idle" | "loading" | "error"
@@ -51,6 +52,16 @@ export function PaymentModal({
   // With the hosted checkout available, the direct PIX key is a fallback:
   // shown on request or automatically when opening the checkout fails.
   const pixVisible = !canCheckout || showPix || checkoutState === "error";
+  const pixRevealed = canCheckout && pixVisible;
+
+  // On small phones the revealed key lands below the fold - bring it into view.
+  useEffect(() => {
+    if (!pixRevealed) return;
+    const frame = window.requestAnimationFrame(() =>
+      pixRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }),
+    );
+    return () => window.cancelAnimationFrame(frame);
+  }, [pixRevealed]);
 
   useEffect(() => {
     let openFrame = 0;
@@ -242,7 +253,7 @@ export function PaymentModal({
         ) : null}
 
         {pixVisible && (hasPixKey || !canCheckout) ? (
-          <div className="mt-6 border-t border-line pt-6">
+          <div ref={pixRef} className="mt-6 border-t border-line pt-6">
             {hasPixKey ? (
               <div className="space-y-4">
                 <p className="text-sm text-muted">
