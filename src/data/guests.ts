@@ -102,13 +102,13 @@ export const invitations: Invitation[] = [
     "Elisabete Borges Gonçalves",
     "Dilson Gonçalves",
   ]),
-  invite("simone-sophia-carlos-dario", [
+  invite("simone-carmen-da-soler", [
     "Simone Da Soler Dario",
+    "Maria Carmen Da Soler",
   ]),
-  invite("maria-carmen-soler", ["Maria Carmen Da Soler"]),
   invite("eduardo-gross", ["Eduardo Gross", "Eloah"]),
   invite("emanoel-da-silva", ["Emanoel Da Silva"]),
-  invite("alice-pizzolotto", ["Alice Pizzolotto"]),
+  invite("alice-chico", ["Alice Pizzolotto", "Chico"]),
   invite("denise-jaison", ["Denise Lacombe", "Jaison Justi"]),
   invite("maria-eduarda-lacombe", ["Maria Eduarda Lacombe"]),
   invite("guilhermy-pereira-velho", ["Guilhermy Pereira Velho"]),
