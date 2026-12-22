@@ -107,7 +107,7 @@ export const weddingConfig: WeddingConfig = {
       handle: "eduardo-chimchek-h1f",
     },
     pix: {
-      key: "48999315541",
+      key: "48999931541",
       keyType: "phone",
       beneficiaryName: "Eduardo Chimchek Jeronimo",
       // qrCodeSrc: "/images/wedding/pix-qr.png",
